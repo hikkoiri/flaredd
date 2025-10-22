@@ -84,7 +84,7 @@ app.get('/', async (req, res) => {
         await checkIpChange();
         res.send('OK');
     } catch (error) {
-        console.error('Error occurred during processing:', error);
+        console.error('❌ Error occurred during processing:', error);
         await notifyOverSlackWebhook(`Error occurred during processing: ${error.message}`);
         res.status(500).send(JSON.stringify({ error: error.message }));
     }

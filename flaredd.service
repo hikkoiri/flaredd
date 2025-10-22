@@ -1,0 +1,12 @@
+[Unit]
+Description=flaredd
+After=network-online.target
+[Service]
+Type=simple
+Restart=always
+User=carlo
+WorkingDirectory=/home/carlo/Desktop/flaredd
+ExecStart=/usr/bin/node index.js
+
+[Install]
+WantedBy=multi-user.target

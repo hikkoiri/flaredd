@@ -30,6 +30,11 @@ async function checkIpChange() {
         return
     }
 
+    if (!currentIp.match(/^\d+\.\d+\.\d+\.\d+$/)) {
+        console.warn(`Response is not an IP address.`);
+        return
+    }
+
     const changeMessage = latestIp ? `IP changed from ${latestIp} to ${currentIp}` : `Initial IP detected: ${currentIp}`;
     console.log(changeMessage);
     latestIp = currentIp;
